@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harmony is Two Sweet</title>
+<meta name="description" content="Join us to celebrate Harmony’s second birthday. February 2nd, 2027 at 3:00 PM.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Harmony is Two Sweet">
+<meta property="og:description" content="Join us to celebrate Harmony’s second birthday. February 2nd, 2027 at 3:00 PM.">
+<meta property="og:image" content="https://harmony.victoria-lewis.us/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/mrs-saint-delafield-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <h1><span class="name">HARMONY</span> <span class="is">IS</span> <span class="two">Two sweet</span></h1>
+
+  <div class="road">
+    <div class="truck" role="img" aria-label="A pink ice cream truck with balloons tied to the back">
+      <img class="balloons" src="img/balloons.webp" alt="" width="336" height="588">
+      <img class="shell" src="img/truck.webp" alt="" width="1512" height="1204">
+      <img class="wheel front" src="img/wheel.webp" alt="" width="202" height="202">
+      <img class="wheel rear" src="img/wheel.webp" alt="" width="202" height="202">
+    </div>
+  </div>
+
+  <p class="join">Join us to celebrate</p>
+  <p class="bday">HARMONY’S SECOND BIRTHDAY</p>
+  <p class="when">
+    <time datetime="2027-02-02T15:00-06:00">February 2nd, 2027</time>
+    <svg viewBox="-28 -4 56 52" aria-hidden="true"><path d="M0 9 C-3 -9 -27 -9 -26 11 C-25 28 -8 34 0 46 C8 34 25 28 26 11 C27 -9 3 -9 0 9 Z"/></svg>
+    <span>3:00 PM</span>
+  </p>
+  <p class="where"><a href="https://www.google.com/maps/search/?api=1&amp;query=1399%20Coral%20Berry%20Ct%2C%20Yorkville%2C%20IL%2060560" target="_blank" rel="noopener">1399 Coral Berry Ct<br>Yorkville, IL 60560</a></p>
+  <p class="actions"><a class="button" href="#rsvp">RSVP</a><a class="button plain" href="#registry">Registry</a></p>
+</header>
+
+<main>
+  <section class="stand" id="rsvp" aria-labelledby="rsvp-title">
+    <svg class="awning" viewBox="0 0 1140 150" aria-hidden="true">
+      <path fill="#fbe5df" d="M20 60H1120V100H20Z M120 98h100a50 48 0 0 1-100 0Z M320 98h100a50 48 0 0 1-100 0Z M520 98h100a50 48 0 0 1-100 0Z M720 98h100a50 48 0 0 1-100 0Z M920 98h100a50 48 0 0 1-100 0Z"/>
+      <path fill="#ec9189" d="M44 0H1096L1120 62H20Z M20 60h100v38a50 48 0 0 1-100 0Z M220 60h100v38a50 48 0 0 1-100 0Z M420 60h100v38a50 48 0 0 1-100 0Z M620 60h100v38a50 48 0 0 1-100 0Z M820 60h100v38a50 48 0 0 1-100 0Z M1020 60h100v38a50 48 0 0 1-100 0Z"/>
+    </svg>
+    <div class="window">
+      <h2 id="rsvp-title">Save me a scoop</h2>
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" maxlength="120" required aria-describedby="name-error">
+          <p class="error" id="name-error" hidden>Add your name so we know who’s coming.</p>
+        </div>
+
+        <fieldset class="field">
+          <legend>Will you be there?</legend>
+          <div class="choice">
+            <label><input type="radio" name="attending" value="yes" checked><span>We’ll be there</span></label>
+            <label><input type="radio" name="attending" value="no"><span>Can’t make it</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field party" id="party">
+          <div>
+            <label for="guests">How many are coming, including you?</label>
+            <div class="stepper">
+              <button type="button" data-step="-1" aria-label="One fewer guest">−</button>
+              <input id="guests" name="guests" type="number" inputmode="numeric" min="1" max="12" value="1">
+              <button type="button" data-step="1" aria-label="One more guest">+</button>
+            </div>
+          </div>
+          <svg class="cone" viewBox="0 0 160 220" aria-hidden="true">
+            <g id="stack">
+              <path d="M44 -84H116L84 -3Q80 3 76 -3Z" fill="#e2a873"/>
+              <path d="M54 -84L94 -30M74 -84L101 -46M94 -84L109 -64M106 -84L66 -30M86 -84L59 -46M66 -84L51 -64" stroke="#fbe3c4" stroke-width="3" fill="none"/>
+              <g id="scoops"></g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="field">
+          <label for="note">Allergies, or a note for Harmony <span>(optional)</span></label>
+          <textarea id="note" name="note" rows="2" maxlength="600"></textarea>
+        </div>
+
+        <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="button" type="submit">Send RSVP</button>
+        <p class="error" id="send-error" role="alert" hidden></p>
+      </form>
+      <div id="done" tabindex="-1" hidden>
+        <p class="thanks"></p>
+        <p>Plans changed? Send a new RSVP with the same name and we’ll use the latest one.</p>
+        <button class="button plain" type="button" id="again">Send another RSVP</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="registry" id="registry" aria-labelledby="registry-title">
+    <h2 id="registry-title">Harmony’s registry</h2>
+    <p>Harmony’s birthday list is on Amazon.</p>
+    <a class="button" href="https://www.amazon.com/registries/gl/guest-view/1OASAO7LX2F5M?ref_=cm_sw_r_apann_ggr-subnav-share_7ZW6FJ7HQPJSNPSWV4S9&amp;language=en-US" target="_blank" rel="noopener">See the registry</a>
+  </section>
+</main>
+<footer aria-hidden="true"></footer>
+<script src="rsvp.js"></script>
+</body>
+</html>

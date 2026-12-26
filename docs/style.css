@@ -1,0 +1,110 @@
+@font-face { font-family: Besley; src: url(fonts/besley-latin-400-normal.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: Besley; font-weight: 500; src: url(fonts/besley-latin-500-normal.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: Sacramento; src: url(fonts/sacramento-latin-400-normal.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: Signature; src: url(fonts/mrs-saint-delafield-latin-400-normal.woff2) format("woff2"); font-display: swap }
+
+:root {
+  color-scheme: light;
+  --ink: #1d1b1c;
+  --coral: #ec9189;
+  --berry: #b0413d;
+  --truck: #f1cbc4;
+  --cream: #fff9f4;
+}
+
+* { box-sizing: border-box; margin: 0 }
+[hidden] { display: none !important }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100% }
+body { background: #fff; color: var(--ink); font: 400 1.0625rem/1.55 Besley, Georgia, serif; overflow-x: hidden }
+h1, h2 { font-weight: 400 }
+a { color: inherit; text-decoration-color: var(--coral); text-decoration-thickness: 2px; text-underline-offset: .22em }
+:focus-visible { outline: 3px solid var(--berry); outline-offset: 3px }
+
+/* Invitation */
+.hero { text-align: center; padding: clamp(1.75rem, 5svh, 3.5rem) 0 3.5rem; overflow: hidden }
+.hero h1 { line-height: 1 }
+.hero h1 span { display: block }
+.name { font-size: clamp(1.9rem, 8vw, 2.9rem); font-weight: 500; letter-spacing: .11em; text-indent: .11em }
+.is { font-size: 1.1rem; letter-spacing: .08em; margin-top: .9rem }
+.two { font-family: Signature, cursive; font-size: clamp(5rem, 26vw, 10rem); white-space: nowrap; margin: -.02em 0 -.06em -.06em }
+.join { font-family: Sacramento, cursive; font-size: clamp(2.3rem, 9vw, 3rem); line-height: 1.2; margin-top: 1.4rem }
+.bday { font-size: clamp(.85rem, 4.4vw, 1.6rem); letter-spacing: .075em; white-space: nowrap; margin-top: .1rem }
+.when { display: flex; justify-content: center; align-items: center; gap: .8rem; margin-top: 1rem; padding: 0 1rem }
+.when > :not(svg) { flex: 0 1 12.5rem; padding: .45rem 0 .5rem; border: solid var(--ink); border-width: 1px 0; white-space: nowrap }
+.when svg { flex: none; width: 1.7rem; fill: var(--coral) }
+.where { margin-top: 1.1rem }
+.where a { display: inline-block; padding: .25rem .5rem }
+.actions { display: flex; justify-content: center; gap: .8rem; margin-top: 1.3rem }
+
+.button { display: inline-block; font: 500 1.0625rem/1.2 Besley, Georgia, serif; color: var(--ink); background: var(--coral); border: 2px solid var(--coral); border-radius: 999px; padding: .8rem 1.7rem; text-decoration: none; cursor: pointer }
+.button:hover { background: #f1a49d; border-color: #f1a49d }
+.button.plain { background: none; border-color: var(--coral) }
+.button.plain:hover { background: #fdeeeb }
+.button:disabled { opacity: .6; cursor: progress }
+
+/* The truck drives in on a painted road. --k is the distance in truck widths;
+   one wheel turn covers .407 of a truck width, so the tires never skid. */
+.road { --w: min(86vw, 35rem, 54svh); --k: 1.3; position: relative; padding-bottom: calc(var(--w) * .02) }
+.road::after { content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: calc(var(--w) * .13); background: url(img/stripe.webp) center / max(100%, 60rem) 100% }
+.truck { position: relative; width: var(--w); aspect-ratio: 1080 / 800; margin: 0 auto; left: calc(var(--w) * .02); animation: drive 2.8s cubic-bezier(.16, .7, .3, 1) both }
+.truck img { position: absolute; display: block; height: auto }
+.shell { inset: 0; width: 100%; transform-origin: 45% 84%; animation: brake 1s 2.05s ease-out }
+.wheel { width: 13.333%; top: 81.25%; animation: roll 2.8s cubic-bezier(.16, .7, .3, 1) both }
+.front { left: 16.667% }
+.rear { left: 59.63% }
+.balloons { left: 77.778%; top: 0; width: 22.222%; transform-origin: 13.3% 95.7%; animation: trail 3.6s ease-out both, sway 5s 3.6s ease-in-out infinite }
+@media (min-width: 48rem) { .road { --k: 2.2 } }
+@media (min-width: 90rem) { .road { --k: 3.4 } }
+@keyframes drive { from { transform: translateX(calc(var(--w) * var(--k))) } }
+@keyframes roll { from { transform: rotate(calc(var(--k) * 2.457turn)) } }
+@keyframes brake { 35% { transform: rotate(-.9deg) } 70% { transform: rotate(.35deg) } }
+@keyframes trail { from { transform: rotate(24deg) } 55% { transform: rotate(12deg) } 78% { transform: rotate(-7deg) } 90% { transform: rotate(3deg) } }
+@keyframes sway { 30% { transform: rotate(-2.5deg) } 75% { transform: rotate(2deg) } }
+
+/* RSVP: the truck's serving window */
+.stand { width: min(100% - 1.5rem, 42rem); margin: 0 auto; scroll-margin-top: 1rem }
+.awning { position: relative; z-index: 1; display: block; width: calc(100% + 1rem); margin: 0 -.5rem }
+.window { background: var(--cream); border: solid var(--truck); border-width: 0 .9rem; margin-top: -7%; padding: calc(7% + 1.6rem) clamp(1.1rem, 6vw, 3rem) 2.4rem; border-bottom: 1.1rem solid #e2a29a; border-radius: 0 0 .4rem .4rem }
+h2 { font-family: Sacramento, cursive; font-size: clamp(2.5rem, 10vw, 3.4rem); line-height: 1.15; text-align: center }
+.field { border: 0; padding: 0; min-width: 0; margin-top: 1.6rem }
+label, legend { display: block; padding: 0 }
+label span { color: #5d5557 }
+input, textarea { font: inherit; color: inherit; border: 0; border-bottom: 1.5px solid var(--ink); border-radius: 0; background: none; width: 100%; padding: .5rem .1rem }
+textarea { resize: vertical; display: block }
+input:focus-visible, textarea:focus-visible { outline: 0; border-color: var(--berry); box-shadow: 0 2px 0 var(--berry) }
+[aria-invalid=true] { border-color: var(--berry) }
+.error { color: var(--berry); margin-top: .5rem }
+.trap { position: absolute; left: -999rem }
+form > .button { width: 100%; margin-top: 2rem }
+
+.choice { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin-top: .6rem }
+.choice input { position: absolute; opacity: 0; width: 1px }
+.choice span { display: grid; place-items: center; height: 100%; min-height: 3.2rem; padding: .5rem; text-align: center; line-height: 1.25; color: var(--ink); border: 2px solid var(--truck); border-radius: .8rem; background: #fff; cursor: pointer }
+.choice :checked + span { background: var(--truck); border-color: var(--coral) }
+.choice :focus-visible + span { outline: 3px solid var(--berry); outline-offset: 3px }
+
+.party { display: flex; justify-content: space-between; align-items: center; gap: .5rem }
+.stepper { display: flex; align-items: center; gap: .25rem; margin-top: .7rem }
+.stepper button { flex: none; width: 2.75rem; height: 2.75rem; font: 500 1.5rem/1 Besley, serif; color: var(--ink); border: 0; border-radius: 50%; background: var(--truck); cursor: pointer }
+.stepper button:hover { background: #ecb9b0 }
+.stepper input { width: 2.4rem; padding: .5rem 0; text-align: center; font-size: 1.5rem; border: 0; appearance: textfield; -moz-appearance: textfield }
+.stepper input::-webkit-inner-spin-button { display: none }
+.cone { flex: none; width: clamp(4.9rem, 28vw, 10rem); overflow: visible }
+#stack { transition: transform .35s ease-out }
+.scoop { animation: plop .45s cubic-bezier(.3, 1.5, .5, 1) }
+@keyframes plop { from { transform: translateY(-46px); opacity: 0 } }
+
+#done { text-align: center; outline: 0 }
+#done p { margin: 1rem auto 0; max-width: 28rem }
+#done .thanks { font-size: 1.35rem; line-height: 1.4 }
+#done .button { margin-top: 1.5rem }
+
+.registry { text-align: center; padding: 4rem 1.25rem 3.5rem }
+.registry p { margin: .3rem 0 1.4rem }
+
+footer { height: 13rem; background: url(img/stripe.webp) center top / max(100%, 60rem) 5.2rem repeat-y; overflow: hidden }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  *, ::before, ::after { animation: none !important; transition: none !important }
+}

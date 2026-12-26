@@ -1,0 +1,16 @@
+{
+  "name": "harmony-two-sweet",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "art": "python art/stripes.py && node art/render.mjs",
+    "card": "node card/build.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/besley": "^6.0.0",
+    "@fontsource/mrs-saint-delafield": "^6.0.0",
+    "@fontsource/sacramento": "^6.0.0",
+    "puppeteer-core": "^26.3.0",
+    "qrcode": "^1.5.4"
+  }
+}

@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 860" width="1080" height="860">
+  <defs>
+    <!-- Watercolor wash: blotchy tone plus fine paper grain, clipped to the shape. -->
+    <filter id="wash" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".011 .017" numOctaves="4" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.6 -1.12" result="light"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="2" seed="3" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 .55  0 0 0 0 .2  0 0 0 0 .2  0 0 0 .34 -.14" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="s"/>
+      <feComposite in="light" in2="s" operator="in" result="l2"/>
+      <feComposite in="grain" in2="s" operator="in" result="g2"/>
+      <feComponentTransfer in="l2" result="l3"><feFuncA type="linear" slope=".5"/></feComponentTransfer>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="l3"/><feMergeNode in="g2"/></feMerge>
+    </filter>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <clipPath id="skirt"><path d="M96 612 H868 V712 H94 Z"/></clipPath>
+    <clipPath id="cone"><path d="M0 -62 L230 -7 Q240 0 230 7 L0 62 Z"/></clipPath>
+    <path id="heart" d="M0 9 C-3 -9 -27 -9 -26 11 C-25 28 -8 34 0 46 C8 34 25 28 26 11 C27 -9 3 -9 0 9 Z"/>
+  </defs>
+
+  <g id="balloons">
+    <g fill="none" stroke="#4d5357" stroke-width="3.4" stroke-linecap="round">
+      <path d="M872 402 C905 330 930 250 966 152"/>
+      <path d="M872 402 C878 356 890 322 909 280"/>
+      <path d="M872 402 C905 372 945 350 979 318"/>
+    </g>
+    <g filter="url(#wash)">
+      <g transform="translate(975 82) rotate(10)"><path d="M0 62 L-10 80 H10 Z" fill="#9fd0c4"/><ellipse rx="54" ry="69" fill="#b2ddd1"/></g>
+      <g transform="translate(906 200) rotate(-3)"><path d="M0 64 L-10 82 H10 Z" fill="#b6a5d3"/><ellipse rx="57" ry="71" fill="#c9bae2"/></g>
+      <g transform="translate(1000 246) rotate(16)"><path d="M0 60 L-10 78 H10 Z" fill="#e5a19a"/><ellipse rx="54" ry="67" fill="#f4bfb8"/></g>
+    </g>
+    <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6">
+      <path d="M944 62 Q950 40 968 34"/><path d="M871 184 Q875 160 893 152"/><path d="M970 226 Q976 206 994 200"/>
+    </g>
+  </g>
+
+  <g id="body">
+    <!-- roof sign -->
+    <g fill="#4d5357"><path d="M428 262 L436 206 Q441 198 446 206 L454 262 Z"/><path d="M590 262 L599 196 Q605 186 611 196 L620 262 Z"/></g>
+    <g transform="translate(424 150) rotate(9)">
+      <g filter="url(#wash)">
+        <path d="M0 -62 L230 -7 Q240 0 230 7 L0 62 Z" fill="#e2a873"/>
+      </g>
+      <g clip-path="url(#cone)" stroke="#fbe3c4" stroke-width="3.6" opacity=".85" filter="url(#rough)">
+        <path d="M-10 -40 L120 80 M20 -62 L160 70 M56 -62 L190 60 M96 -62 L220 50 M136 -62 L250 40 M-40 -20 L70 90"/>
+        <path d="M-10 40 L120 -80 M20 62 L160 -70 M56 62 L190 -60 M96 62 L220 -50 M136 62 L250 -40 M-40 20 L70 -90"/>
+      </g>
+      <g filter="url(#wash)">
+        <path d="M-128 -58 C-122 -100 -66 -112 -42 -80 C-14 -84 0 -58 -8 -34 C2 -10 -4 16 -20 26 C-22 56 -58 66 -78 50 C-108 60 -138 38 -132 10 C-152 -8 -150 -44 -128 -58 Z" fill="#f4a9b0"/>
+        <path d="M-32 -66 C-16 -92 22 -90 30 -66 C52 -58 52 -30 40 -18 C54 -2 50 24 36 32 C42 56 20 78 -2 70 C-20 86 -50 74 -48 52 C-66 40 -62 14 -48 6 C-62 -12 -58 -44 -32 -66 Z" fill="#c4b3df"/>
+      </g>
+      <g stroke-width="5.4" stroke-linecap="round" fill="none">
+        <g stroke="#a7596b"><path d="M-110 -52 l7 -6 M-82 -74 l9 2 M-94 -22 l2 9 M-118 -8 l8 3 M-70 -42 l8 -5 M-104 22 l6 -7 M-72 28 l8 3 M-56 -68 l3 8"/></g>
+        <g stroke="#fdf0c8"><path d="M-84 -50 l5 7 M-114 -30 l8 -2 M-82 6 l7 -6"/></g>
+        <g stroke="#f7dd8f"><path d="M-22 -40 l8 -4 M8 -58 l6 6 M20 -20 l2 9 M-24 6 l8 3 M4 26 l7 -6 M-20 48 l8 2 M22 50 l5 -7"/></g>
+        <g stroke="#7f68a8"><path d="M-4 -26 l7 5 M-36 -18 l3 8 M14 6 l8 -3 M-34 30 l7 -5 M4 54 l3 -8"/></g>
+      </g>
+    </g>
+
+    <!-- shell -->
+    <rect x="440" y="290" width="414" height="230" fill="#fff9f4"/>
+    <g filter="url(#wash)">
+      <path fill="#f1cbc4" fill-rule="evenodd" d="M92 716 L96 566 Q98 518 146 510 L190 500 L262 290 Q274 256 312 256 H826 Q866 256 868 296 L872 716 Z
+        M318 310 Q302 310 296 326 L240 484 Q236 498 250 498 H268 Q280 498 281 486 L300 324 Q302 310 318 310 Z
+        M326 310 Q314 310 313 322 L300 482 Q299 498 314 498 H404 Q418 498 418 484 V324 Q418 310 404 310 Z
+        M464 300 Q452 300 452 312 V498 Q452 510 464 510 H830 Q842 510 842 498 V312 Q842 300 830 300 Z"/>
+    </g>
+    <g filter="url(#rough)"><rect x="452" y="494" width="392" height="17" rx="4" fill="#e2a29a"/></g>
+
+    <!-- treats on the counter -->
+    <g filter="url(#wash)">
+      <g transform="translate(536 498) scale(.88)">
+        <rect x="-5" y="-30" width="10" height="30" rx="4" fill="#dcb284"/>
+        <path d="M-20 -20 V-94 Q-20 -116 0 -116 Q20 -116 20 -94 V-20 Z" fill="#fbe6de"/>
+        <path fill="#ee938f" d="M-20 -86 L20 -106 V-90 L-20 -68 Z M-20 -54 L20 -74 V-57 L-20 -36 Z M-12 -20 L20 -42 V-20 Z"/>
+      </g>
+      <g transform="translate(648 498) scale(.86)">
+        <path d="M-27 -66 H27 L4 -2 Q0 3 -4 -2 Z" fill="#dfa46d"/>
+        <path d="M-35 -68 C-43 -90 -21 -100 -13 -96 C0 -106 19 -102 23 -94 C41 -94 43 -72 33 -64 C25 -54 -27 -54 -35 -68 Z" fill="#c4b3df"/>
+        <path d="M-27 -92 C-37 -116 -15 -134 1 -132 C23 -134 37 -112 27 -94 C17 -82 -17 -82 -27 -92 Z" fill="#a9d9cc"/>
+      </g>
+      <g transform="translate(762 498) scale(.88)">
+        <rect x="-5" y="-28" width="10" height="28" rx="4" fill="#dcb284"/>
+        <path d="M-24 -24 L-20 -88 Q-18 -116 0 -116 Q18 -116 20 -88 L24 -24 Q24 -18 18 -18 H-18 Q-24 -18 -24 -24 Z" fill="#fae0a4"/>
+        <path d="M-21 -74 L-20 -90 Q-18 -118 0 -118 Q18 -118 20 -90 L21 -74 Q14 -66 8 -74 Q1 -65 -6 -73 Q-14 -65 -21 -74 Z" fill="#a27a6b"/>
+      </g>
+    </g>
+    <path d="M634 450 L655 482 M646 449 L660 470 M664 449 L643 482 M652 449 L637 470" stroke="#fff3dd" stroke-width="2" opacity=".8"/>
+
+    <!-- awning -->
+    <g filter="url(#wash)">
+      <path d="M452 288 H842 L856 334 H438 Z" fill="#ec9189"/>
+      <g fill="#ec9189"><path d="M438 332 h60 v16 a30 25 0 0 1 -60 0 Z M558 332 h60 v16 a30 25 0 0 1 -60 0 Z M677 332 h60 v16 a30 25 0 0 1 -60 0 Z M796 332 h60 v16 a30 25 0 0 1 -60 0 Z"/></g>
+      <g fill="#fbe5df"><path d="M498 332 h60 v16 a30 25 0 0 1 -60 0 Z M618 332 h60 v16 a30 25 0 0 1 -60 0 Z M737 332 h60 v16 a30 25 0 0 1 -60 0 Z"/></g>
+    </g>
+
+    <!-- skirt -->
+    <g filter="url(#rough)">
+      <g clip-path="url(#skirt)" fill="#e4a9a1" opacity=".72">
+        <path d="M112 610 l12 0 l-3 114 l-10 0 Z M146 610 l10 0 l3 114 l-14 0 Z M182 610 l13 0 l-2 114 l-9 0 Z M218 610 l10 0 l1 114 l-13 0 Z M252 610 l12 0 l-3 114 l-9 0 Z M288 610 l10 0 l3 114 l-13 0 Z M324 610 l13 0 l-2 114 l-10 0 Z M360 610 l9 0 l3 114 l-13 0 Z M394 610 l13 0 l-3 114 l-9 0 Z M430 610 l10 0 l2 114 l-13 0 Z M466 610 l12 0 l-2 114 l-10 0 Z M502 610 l10 0 l3 114 l-14 0 Z M538 610 l13 0 l-3 114 l-9 0 Z M574 610 l10 0 l2 114 l-13 0 Z M610 610 l12 0 l-2 114 l-10 0 Z M646 610 l10 0 l3 114 l-14 0 Z M682 610 l13 0 l-3 114 l-9 0 Z M718 610 l10 0 l2 114 l-13 0 Z M754 610 l12 0 l-2 114 l-10 0 Z M790 610 l10 0 l3 114 l-14 0 Z M826 610 l13 0 l-3 114 l-9 0 Z"/>
+      </g>
+      <path d="M95 594 H871 V611 H94 Z" fill="#e8958d"/>
+    </g>
+    <!-- door seam, handle and the "2" -->
+    <g fill="none" stroke="#dda59d" stroke-width="3.4" stroke-linecap="round"><path d="M434 316 V586"/><path d="M286 520 Q280 556 284 586"/></g>
+    <rect x="392" y="526" width="28" height="9" rx="4.5" fill="#4d5357"/>
+    <use xlink:href="#heart" transform="translate(338 526) scale(1.15)" fill="#fff9f4"/>
+    <path d="M329 545 C329 533 347 533 347 543 C347 552 331 556 329 565 H348" fill="none" stroke="#e07f78" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- headlight, bumpers, wheel wells -->
+    <ellipse cx="98" cy="640" rx="17" ry="21" fill="#4d5357"/><ellipse cx="95" cy="640" rx="12" ry="16" fill="#b9e2d7"/>
+    <g fill="#4d5357" filter="url(#rough)"><rect x="80" y="690" width="44" height="34" rx="9"/><rect x="836" y="692" width="68" height="34" rx="9"/></g>
+    <path d="M168 724 a84 84 0 0 1 168 0 Z M632 724 a84 84 0 0 1 168 0 Z" fill="#dfa199"/>
+  </g>
+
+  <g id="wheel-front"><use xlink:href="#w" x="252" y="722"/></g>
+  <g id="wheel-rear"><use xlink:href="#w" x="716" y="722"/></g>
+  <defs>
+    <g id="w">
+      <circle r="70" fill="#4d5357"/><circle r="47" fill="#fffaf6"/>
+      <circle r="17" fill="#f1b5ae"/>
+      <g fill="#f1b5ae"><circle cy="-32" r="6"/><circle cx="30.4" cy="-9.9" r="6"/><circle cx="18.8" cy="25.9" r="6"/><circle cx="-18.8" cy="25.9" r="6"/><circle cx="-30.4" cy="-9.9" r="6"/></g>
+    </g>
+  </defs>
+</svg>
