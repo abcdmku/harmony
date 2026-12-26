@@ -7,6 +7,19 @@ const guests = $('guests')
 const COLORS = ['#f4a9b0', '#c4b3df', '#a9d9cc', '#fae0a4']
 const SCOOP = 'M36 0C24 -16 34 -34 48 -36C54 -54 80 -60 94 -48C112 -52 128 -36 122 -22C134 -10 126 6 112 6C104 14 92 6 84 10C74 16 64 6 56 8C48 12 40 8 36 0Z'
 
+const dialog = $('rsvp')
+let openedAt = 0
+$('open-rsvp').addEventListener('click', event => {
+  dialog.showModal()
+  openedAt = event.timeStamp
+})
+dialog.addEventListener('click', event => {
+  // Clicks on the dialog element itself are clicks on the backdrop around the window.
+  // Ignore them while it rolls open, so a double tap on RSVP doesn't close it again.
+  const outside = event.target === dialog && event.timeStamp - openedAt > 600
+  if (outside || event.target.closest('[data-close]')) dialog.close()
+})
+
 // One scoop per guest.
 function stackScoops() {
   const count = Math.min(12, Math.max(1, Math.round(Number(guests.value)) || 1))
@@ -62,7 +75,7 @@ form.addEventListener('submit', async event => {
     // A plain-text body keeps this a simple request, which Apps Script needs (it can't answer CORS preflights).
     const response = await fetch(RSVP_URL, {
       method: 'POST',
-      body: JSON.stringify({ name, attending, guests: attending ? stackScoops() : 0, note: $('note').value.trim(), website: form.website.value }),
+      body: JSON.stringify({ name, attending, guests: attending ? stackScoops() : 0, website: form.website.value }),
     })
     if (!(await response.json()).ok) throw new Error('RSVP rejected')
     document.querySelector('.thanks').textContent = attending

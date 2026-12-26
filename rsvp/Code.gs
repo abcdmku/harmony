@@ -1,7 +1,7 @@
 // Saves RSVPs from the website into the Google Sheet this script is attached to.
 // Setup steps are in the README.
 
-const HEADERS = ['Received', 'Name', 'Attending', 'Guests', 'Note'];
+const HEADERS = ['Received', 'Name', 'Attending', 'Guests'];
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -17,7 +17,7 @@ function doPost(e) {
     const guests = attending ? Math.min(12, Math.max(1, Math.round(Number(data.guests)) || 1)) : 0;
     const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
     if (sheet.getLastRow() === 0) sheet.appendRow(HEADERS);
-    sheet.appendRow([new Date(), name, attending ? 'Yes' : 'No', guests, text(data.note, 600)]);
+    sheet.appendRow([new Date(), name, attending ? 'Yes' : 'No', guests]);
     return reply({ ok: true });
   } catch (error) {
     console.error(error);

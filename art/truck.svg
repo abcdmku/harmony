@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 860" width="1080" height="860">
   <defs>
     <!-- Watercolor wash: blotchy tone plus fine paper grain, clipped to the shape. -->
-    <filter id="wash" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <filter id="wash" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency=".011 .017" numOctaves="4" seed="7" result="n"/>
       <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.6 -1.12" result="light"/>
       <feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="2" seed="3" result="g"/>
@@ -40,7 +40,7 @@
   <g id="body">
     <!-- roof sign -->
     <g fill="#4d5357"><path d="M428 262 L436 206 Q441 198 446 206 L454 262 Z"/><path d="M590 262 L599 196 Q605 186 611 196 L620 262 Z"/></g>
-    <g transform="translate(424 150) rotate(9)">
+    <g id="sign" transform="translate(424 150) rotate(9)">
       <g filter="url(#wash)">
         <path d="M0 -62 L230 -7 Q240 0 230 7 L0 62 Z" fill="#e2a873"/>
       </g>
@@ -71,27 +71,31 @@
     <g filter="url(#rough)"><rect x="452" y="494" width="392" height="17" rx="4" fill="#e2a29a"/></g>
 
     <!-- treats on the counter -->
-    <g filter="url(#wash)">
+    <g id="treat-1" filter="url(#wash)">
       <g transform="translate(536 498) scale(.88)">
         <rect x="-5" y="-30" width="10" height="30" rx="4" fill="#dcb284"/>
         <path d="M-20 -20 V-94 Q-20 -116 0 -116 Q20 -116 20 -94 V-20 Z" fill="#fbe6de"/>
         <path fill="#ee938f" d="M-20 -86 L20 -106 V-90 L-20 -68 Z M-20 -54 L20 -74 V-57 L-20 -36 Z M-12 -20 L20 -42 V-20 Z"/>
       </g>
-      <g transform="translate(648 498) scale(.86)">
+    </g>
+    <g id="treat-2">
+      <g filter="url(#wash)"><g transform="translate(648 498) scale(.86)">
         <path d="M-27 -66 H27 L4 -2 Q0 3 -4 -2 Z" fill="#dfa46d"/>
         <path d="M-35 -68 C-43 -90 -21 -100 -13 -96 C0 -106 19 -102 23 -94 C41 -94 43 -72 33 -64 C25 -54 -27 -54 -35 -68 Z" fill="#c4b3df"/>
         <path d="M-27 -92 C-37 -116 -15 -134 1 -132 C23 -134 37 -112 27 -94 C17 -82 -17 -82 -27 -92 Z" fill="#a9d9cc"/>
-      </g>
+      </g></g>
+      <path d="M634 450 L655 482 M646 449 L660 470 M664 449 L643 482 M652 449 L637 470" stroke="#fff3dd" stroke-width="2" opacity=".8"/>
+    </g>
+    <g id="treat-3" filter="url(#wash)">
       <g transform="translate(762 498) scale(.88)">
         <rect x="-5" y="-28" width="10" height="28" rx="4" fill="#dcb284"/>
         <path d="M-24 -24 L-20 -88 Q-18 -116 0 -116 Q18 -116 20 -88 L24 -24 Q24 -18 18 -18 H-18 Q-24 -18 -24 -24 Z" fill="#fae0a4"/>
         <path d="M-21 -74 L-20 -90 Q-18 -118 0 -118 Q18 -118 20 -90 L21 -74 Q14 -66 8 -74 Q1 -65 -6 -73 Q-14 -65 -21 -74 Z" fill="#a27a6b"/>
       </g>
     </g>
-    <path d="M634 450 L655 482 M646 449 L660 470 M664 449 L643 482 M652 449 L637 470" stroke="#fff3dd" stroke-width="2" opacity=".8"/>
 
     <!-- awning -->
-    <g filter="url(#wash)">
+    <g id="awning" filter="url(#wash)">
       <path d="M452 288 H842 L856 334 H438 Z" fill="#ec9189"/>
       <g fill="#ec9189"><path d="M438 332 h60 v16 a30 25 0 0 1 -60 0 Z M558 332 h60 v16 a30 25 0 0 1 -60 0 Z M677 332 h60 v16 a30 25 0 0 1 -60 0 Z M796 332 h60 v16 a30 25 0 0 1 -60 0 Z"/></g>
       <g fill="#fbe5df"><path d="M498 332 h60 v16 a30 25 0 0 1 -60 0 Z M618 332 h60 v16 a30 25 0 0 1 -60 0 Z M737 332 h60 v16 a30 25 0 0 1 -60 0 Z"/></g>
