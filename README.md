@@ -5,7 +5,8 @@ The 5x7 invitation and RSVP website for Harmony's second birthday.
 - `docs/`: the website, served by GitHub Pages at https://harmony.victoria-lewis.us
 - `card/harmony-card-print.pdf`: front and back for a print shop, 5.25 x 7.25 in with 1/8 in bleed on every side
 - `card/harmony-card-front.png`, `card/harmony-card-back.png`: trimmed 5x7 sides at 600 dpi, for photo-card sites
-- `art/`: source for the truck, the stripes, the 50 ice creams and the animals
+- `art/`: source for the truck, the stripes, the 50 ice creams, and the bear and animals (drawn as separate body parts)
+- `docs/rig.js` moves and draws the characters, `docs/scene.js` directs the show
 - `rsvp/Code.gs`: saves RSVPs to a Google Sheet
 
 ## Turn on RSVPs

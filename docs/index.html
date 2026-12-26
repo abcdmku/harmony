@@ -15,26 +15,13 @@
 <link rel="preload" href="fonts/mrs-saint-delafield-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="scene.css">
 <link rel="stylesheet" href="style.css">
-<noscript><style>.waiting, .waiting * { animation-play-state: running !important }</style></noscript>
 </head>
 <body>
 <main class="card">
   <h1><span class="name">HARMONY</span> <span class="is">IS</span> <span class="two">Two sweet</span></h1>
 
   <div class="stage">
-    <div class="scene waiting" role="img" aria-label="A bear in a pink ice cream truck hands ice cream to animals walking by">
-      <div class="truck">
-        <img class="balloons" src="img/balloons.webp" alt="">
-        <img class="shell" src="img/truck.webp" alt="">
-        <img class="bear" src="img/bear.webp" alt="">
-        <div class="shelf"></div>
-        <div class="arm"><img src="img/arm.webp" alt=""></div>
-        <img class="awning" src="img/awning.webp" alt="">
-        <img class="wheel front" src="img/wheel.webp" alt="">
-        <img class="wheel rear" src="img/wheel.webp" alt="">
-      </div>
-      <div class="guests"></div>
-    </div>
+    <div class="scene" role="img" aria-label="A bear parks a pink ice cream truck and hands ice cream to the animals who gather around it"><canvas></canvas></div>
   </div>
 
   <div class="details">
@@ -112,6 +99,8 @@
     </div>
   </div>
 </dialog>
+<script src="cast.js"></script>
+<script src="rig.js"></script>
 <script src="scene.js"></script>
 <script src="rsvp.js"></script>
 </body>

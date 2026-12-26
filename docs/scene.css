@@ -1,42 +1,6 @@
-/* The truck, the bear and the animals. --w is the truck's width and --u is one unit of the artwork
-   (the truck is 1080 units wide), so everything scales together to any screen. */
+/* The painted road. scene.js draws the truck, the bear and the animals on the canvas above it.
+   --u is one unit of the artwork: the truck is 1080 units wide and the scene is 822 tall. */
 .stage { flex: 1; min-height: 0; container-type: size; display: grid; align-content: center }
-.scene { --w: min(88cqw, 100cqh / .79); --u: calc(var(--w) / 1080); --k: 1.3; position: relative; isolation: isolate; padding-bottom: calc(22 * var(--u)) }
+.scene { --u: calc(min(88cqw, 100cqh / .79) / 1080); position: relative; isolation: isolate; height: calc(822 * var(--u)) }
 .scene::after { content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: calc(140 * var(--u)); background: url(img/stripe.webp) center / max(100%, 60rem) 100% }
-.scene img { position: absolute; display: block; height: auto }
-
-.truck { position: relative; width: var(--w); aspect-ratio: 1080 / 800; margin: 0 auto; left: calc(22 * var(--u)) }
-.shell { inset: 0; width: 100% }
-.balloons { left: 77.778%; top: 0; width: 22.222%; transform-origin: 13.3% 95.7% }
-.bear { left: calc(560 * var(--u)); top: calc(370 * var(--u)); width: calc(160 * var(--u)) }
-.awning { left: 39.63%; top: 34.75%; width: 40.556% }
-.wheel { width: 13.333%; top: 81.25% }
-.front { left: 16.667% }
-.rear { left: 59.63% }
-
-/* One of the 50 ice creams. scene.js picks which by moving the sprite sheet. It is held at --x, --y. */
-.ice { --grow: 1; position: absolute; left: calc((var(--x) - 36 * var(--grow)) * var(--u)); top: calc((var(--y) - 124 * var(--grow)) * var(--u)); width: calc(72 * var(--grow) * var(--u)); height: calc(128 * var(--grow) * var(--u)); background: url(img/treats.webp) 0 0 / 1000% 500%; transform-origin: 50% 96.9% }
-/* The bear's arm turns at the shoulder. The paw is 78 units along. */
-.arm { position: absolute; left: calc(662 * var(--u)); top: calc(462 * var(--u)); width: calc(116 * var(--u)); height: calc(48 * var(--u)); transform-origin: 15.5% 50% }
-.arm img { inset: 0; width: 100% }
-
-.guests { position: absolute; bottom: calc(5 * var(--u)); left: calc(50% - 518 * var(--u)) }
-.guest { position: absolute; bottom: 0; left: 0; width: calc(220 * var(--u)); height: calc(308 * var(--u)) }
-.waddle { position: absolute; inset: 0; transform-origin: 50% 97% }
-.guest .ice { --grow: 1.4 }
-.animal { position: absolute; inset: 0; background: url(img/animals.webp) 0 0 / 400% 300% }
-.walking .waddle { animation: waddle .8s ease-in-out infinite }
-@keyframes waddle { 25% { transform: translateY(-1.5%) rotate(-2deg) } 50% { transform: none } 75% { transform: translateY(-1.5%) rotate(2deg) } }
-
-/* The truck rolls in once and parks. --k is the distance in truck widths; one wheel turn
-   covers .407 of a truck width, so the tires never skid. */
-.truck { animation: drive 3s cubic-bezier(.2, .7, .3, 1) both }
-.wheel { animation: roll 3s cubic-bezier(.2, .7, .3, 1) both }
-.balloons { animation: trail 4s ease-out backwards, sway 8s 4s ease-in-out infinite }
-@keyframes drive { from { transform: translateX(calc(var(--w) * var(--k))) } }
-@keyframes roll { from { transform: rotate(calc(var(--k) * 2.457turn)) } }
-@keyframes trail { from { transform: rotate(20deg) } 70% { transform: rotate(-4deg) } }
-@keyframes sway { 30% { transform: rotate(-1.5deg) } 75% { transform: rotate(1.5deg) } }
-
-/* Hold still until the pictures load. */
-.waiting, .waiting * { animation-play-state: paused }
+.scene canvas { position: absolute; left: 0; top: calc(-70 * var(--u)); width: 100%; height: calc(922 * var(--u)); pointer-events: none }
