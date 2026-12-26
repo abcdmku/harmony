@@ -48,7 +48,7 @@ h1 span { display: block }
   .card { display: grid; grid-template: auto auto / 1fr 1fr; align-content: center }
   .stage { grid-area: 1 / 2 / 3 / 3 }
   .scene::after { -webkit-mask: linear-gradient(90deg, #0000, #000 14%); mask: linear-gradient(90deg, #0000, #000 14%) }
-  .scene canvas { -webkit-mask: linear-gradient(90deg, #0000, #000 6%); mask: linear-gradient(90deg, #0000, #000 6%) }
+  .stage { overflow: hidden }
   .name { font-size: min(4.6vw, 8.500dvh) }
   .two { font-size: min(14vw, 25dvh) }
   .join { font-size: min(5vw, 9.500dvh) }

@@ -21,7 +21,7 @@ await shoot('card/truck-art.png', { scale: 2.2, clip: full, type: 'png' })
 // Website: separate layers so each part can move. scene.js places them using these same clip boxes.
 const box = (x, y, width, height) => ({ x, y, width, height })
 const only = id => `svg > g:not(#body), #body > * { display: none } #${id}#${id} { display: inline }`
-await shoot('docs/img/truck.webp', { clip: full, css: 'svg > g:not(#body), #treat-1, #treat-2, #treat-3, #awning { display: none }' })
+await shoot('docs/img/truck.webp', { clip: full, css: 'svg > g:not(#body), #treat-1, #treat-2, #treat-3, #awning, #interior { display: none }' })
 await shoot('docs/img/balloons.webp', { clip: box(840, 0, 240, 420), css: only('balloons') })
 await shoot('docs/img/wheel.webp', { clip: box(180, 650, 144, 144), css: only('wheel-front') })
 await shoot('docs/img/awning.webp', { clip: box(428, 278, 438, 104), css: only('awning') })

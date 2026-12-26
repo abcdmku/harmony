@@ -61,7 +61,7 @@
     </g>
 
     <!-- shell -->
-    <rect x="440" y="290" width="414" height="230" fill="#fff9f4"/>
+    <rect id="interior" x="440" y="290" width="414" height="230" fill="#fff9f4"/>
     <g filter="url(#wash)">
       <path fill="#f1cbc4" fill-rule="evenodd" d="M92 716 L96 566 Q98 518 146 510 L190 500 L262 290 Q274 256 312 256 H826 Q866 256 868 296 L872 716 Z
         M318 310 Q302 310 296 326 L240 484 Q236 498 250 498 H268 Q280 498 281 486 L300 324 Q302 310 318 310 Z

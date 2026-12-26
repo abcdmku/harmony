@@ -1,6 +1,26 @@
-/* The painted road. scene.js draws the truck, the bear and the animals on the canvas above it.
+/* The painted road and the truck. scene.js moves the truck and adds the bear and the animals (see rig.js).
    --u is one unit of the artwork: the truck is 1080 units wide and the scene is 822 tall. */
 .stage { flex: 1; min-height: 0; container-type: size; display: grid; align-content: center }
 .scene { --u: calc(min(88cqw, 100cqh / .79) / 1080); position: relative; isolation: isolate; height: calc(822 * var(--u)) }
 .scene::after { content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: calc(140 * var(--u)); background: url(img/stripe.webp) center / max(100%, 60rem) 100% }
-.scene canvas { position: absolute; left: 0; top: calc(-70 * var(--u)); width: 100%; height: calc(922 * var(--u)); pointer-events: none }
+
+.world { position: absolute; left: calc(50% - 518 * var(--u)); top: 0; visibility: hidden }
+.world.ready { visibility: visible }
+.world * { position: absolute; left: 0; top: 0 }
+.truck { width: calc(1080 * var(--u)); height: calc(860 * var(--u)); z-index: 1000; will-change: transform }
+.truck img { height: auto }
+.springs { inset: 0; transform-origin: 44.8% 84% }
+.shell { width: 100% }
+.balloons { left: 77.778%; width: 22.222%; transform-origin: 13.3% 95.7%; will-change: transform }
+.awning { left: 39.63%; top: 32.33%; width: 40.556% }
+.wheel { top: 75.58%; width: 13.333% }
+.front { left: 16.667% }
+.rear { left: 59.63% }
+.inside { left: 41%; top: 34%; width: 38%; height: 26%; background: #fff9f4 }
+.steering { left: 28.9%; top: 52.6%; width: 1.7%; height: 6.6%; border: calc(7 * var(--u)) solid #5b6166; border-radius: 50%; rotate: -14deg }
+.under { left: 6%; top: 89.7%; width: 78%; height: 3.6%; border-radius: 50%; background: rgb(120 58 50 / .14) }
+
+.someone { will-change: transform }
+.shadow { left: calc(-56 * var(--u)); top: calc(-12 * var(--u)); width: calc(112 * var(--u)); height: calc(20 * var(--u)); border-radius: 50%; background: rgb(120 58 50 / .17) }
+.reach { z-index: 5000; visibility: hidden }
+.reach.out { visibility: visible }
