@@ -1,5 +1,5 @@
 // Web app URL from rsvp/Code.gs (Google Apps Script). RSVPs land in the Google Sheet it is attached to.
-const RSVP_URL = ''
+const RSVP_URL = 'https://script.google.com/macros/s/AKfycbz9IPvj5dYgMNZ2Y2AFi9Wd5cbDgThZgkm-TUZyPwkWfhThynuGKmkcMGrjrtWrQ2O0UQ/exec'
 
 const $ = id => document.getElementById(id)
 const form = $('form')
