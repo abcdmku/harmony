@@ -125,3 +125,23 @@ for (const who of Object.values(cast)) {
     who.parts.earBack = { ...who.parts.ear, svg: who.parts.ear.svg.replace(/fill="#\w+"/g, `fill="${outer}"`) }
   }
 }
+
+// The bear at the wheel, as one still picture for the card. Same pose and proportions as docs/rig.js draws on the
+// website. It sits behind the truck's side, so the door and window frame cover the rest.
+const { ear, skull, body, belly, muzzle: snout, crest } = cast.bear.parts
+const INK = '#4d5357', FUR = '#c9976a'
+const at = (x, y, sx, art) => `<g transform="translate(${x} ${y}) scale(${sx} 1)">${art}</g>`
+const eye = x => oval(x, -3, 6.8, 7.6, INK) + oval(x - 2, -5.6, 2.3, 2.3, '#fff')
+export const driver = `<ellipse cx="322" cy="480" rx="8" ry="27" transform="rotate(-14 322 480)" fill="none" stroke="#5b6166" stroke-width="7"/>
+  <g transform="translate(368 566) scale(.8)">
+    <g filter="url(#wash)">
+      ${line('M-27 -108Q-43.6 -79 -56 -110', FUR, 21)}${oval(-56, -110, 12.5, 12.5, FUR)}
+      ${at(0, -76, 1, body.svg)}${at(-16.4, -69, 0.86, belly.svg)}
+    </g>
+    <g filter="url(#wash)">${line('M22 -108Q-11.5 -88 -50 -94', '#bd8a5d', 21)}${oval(-50, -94, 12.5, 12.5, '#bd8a5d')}</g>
+    <g transform="translate(-7 -180)">
+      <g filter="url(#wash)">${at(-30.6, -38, -0.62, ear.svg)}${skull.svg}${at(41, -38, 0.95, ear.svg)}<g opacity=".5">${oval(10.6, 17, 9, 7, '#f08d8d')}</g>${at(-29.7, 20, 1, snout.svg)}</g>
+      ${oval(-31.2, 13, 7.5, 5.5, INK)}${at(-31.2, 23, 0.9, line('M-9 0Q-4.5 7 0 0Q4.5 7 9 0', INK, 3))}${eye(-46.2)}${eye(-7.2)}
+      <g filter="url(#wash)">${at(0, -49, 1, crest.svg)}</g>
+    </g>
+  </g>`

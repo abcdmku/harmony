@@ -1,10 +1,10 @@
 // Renders art/truck.svg into the pieces the card and the website use.
 import puppeteer from 'puppeteer-core'
 import { readFileSync, writeFileSync } from 'node:fs'
-import { cast } from './cast.mjs'
+import { cast, driver } from './cast.mjs'
 import { TREAT, treats } from './treats.mjs'
 
-const svg = readFileSync('art/truck.svg', 'utf8')
+const svg = readFileSync('art/truck.svg', 'utf8').replace('<!-- shell -->', `<g id="driver">${driver}</g>`)
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe' })
 const page = await browser.newPage()
 
@@ -21,7 +21,7 @@ await shoot('card/truck-art.png', { scale: 2.2, clip: full, type: 'png' })
 // Website: separate layers so each part can move. scene.js places them using these same clip boxes.
 const box = (x, y, width, height) => ({ x, y, width, height })
 const only = id => `svg > g:not(#body), #body > * { display: none } #${id}#${id} { display: inline }`
-await shoot('docs/img/truck.webp', { clip: full, css: 'svg > g:not(#body), #treat-1, #treat-2, #treat-3, #awning, #interior { display: none }' })
+await shoot('docs/img/truck.webp', { clip: full, css: 'svg > g:not(#body), #treat-1, #treat-2, #treat-3, #awning, #interior, #driver { display: none }' })
 await shoot('docs/img/balloons.webp', { clip: box(840, 0, 240, 420), css: only('balloons') })
 await shoot('docs/img/wheel.webp', { clip: box(180, 650, 144, 144), css: only('wheel-front') })
 await shoot('docs/img/awning.webp', { clip: box(428, 278, 438, 104), css: only('awning') })
