@@ -22,8 +22,8 @@ const html = `<!doctype html><meta charset="utf-8"><title>Harmony is Two Sweet</
 body{width:5.25in;color:#1d1b1c;font-family:Besley;-webkit-print-color-adjust:exact}
 .side{position:relative;width:5.25in;height:7.25in;overflow:hidden;background:#fff;break-after:page}
 .side:last-child{break-after:auto}
-.back img{position:absolute;inset:0;width:100%;height:100%}
-.front .layout{position:absolute;inset:0;transform:scale(.92)} /* smaller = wider margins */
+.back img,.front .border{position:absolute;inset:0;width:100%;height:100%}
+.front .layout{position:absolute;inset:0;transform:scale(.88)} /* smaller = wider margins */
 .layout>*{position:absolute;left:0;width:100%;text-align:center;line-height:1}
 .name{top:.44in;font-size:22pt;font-weight:500;letter-spacing:.11em;text-indent:.11em}
 .is{top:.88in;font-size:12pt;letter-spacing:.08em}
@@ -41,7 +41,7 @@ body{width:5.25in;color:#1d1b1c;font-family:Besley;-webkit-print-color-adjust:ex
 .info p{text-align:left;font-size:10pt;line-height:1.42}
 .info .rsvp{margin-top:.03in;font-size:8.6pt}
 </style>
-<section class="side front"><div class="layout">
+<section class="side front"><img class="border" src="${image('card/border-art.png')}"><div class="layout">
   <p class="name">HARMONY</p>
   <p class="is">IS</p>
   <p class="two">Two sweet</p>
