@@ -65,7 +65,7 @@ h1{font:500 50px/1 B;letter-spacing:.11em;margin:0}
 p{margin:18px 0 0;font-size:22px}
 .two{font:170px/1 S;margin:0;white-space:nowrap}
 .date{font-size:27px;margin-top:22px}
-</style><div><h1>HARMONY</h1><p>IS</p><p class="two">Two sweet</p><p class="date">February 2nd, 2027 at 3:00 PM</p></div>${svg}`)
+</style><div><h1>HARMONY</h1><p>IS</p><p class="two">Two sweet</p><p class="date">February 6th, 2027 at 3:00 PM</p></div>${svg}`)
 await page.evaluate(() => document.fonts.ready)
 writeFileSync('docs/img/share.jpg', await page.screenshot({ type: 'jpeg', quality: 86 }))
 await browser.close()

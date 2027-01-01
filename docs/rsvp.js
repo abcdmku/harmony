@@ -79,7 +79,7 @@ form.addEventListener('submit', async event => {
     })
     if (!(await response.json()).ok) throw new Error('RSVP rejected')
     document.querySelector('.thanks').textContent = attending
-      ? `Thanks, ${name}! See you February 2nd at 3:00 PM.`
+      ? `Thanks, ${name}! See you February 6th at 3:00 PM.`
       : `Thanks for letting us know, ${name}.`
     $('rsvp-title').textContent = attending ? 'Scoop saved!' : 'We’ll miss you'
     form.hidden = true

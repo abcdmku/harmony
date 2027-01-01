@@ -47,7 +47,7 @@ body{width:5.25in;color:#1d1b1c;font-family:Besley;-webkit-print-color-adjust:ex
   <div class="truck"><img src="${image('card/truck-art.png')}"></div>
   <p class="join">Join us to celebrate</p>
   <p class="bday">HARMONY’S SECOND BIRTHDAY</p>
-  <div class="when"><span>February 2nd, 2027</span>
+  <div class="when"><span>February 6th, 2027</span>
     <svg viewBox="-28 -4 56 52"><path d="M0 9 C-3 -9 -27 -9 -26 11 C-25 28 -8 34 0 46 C8 34 25 28 26 11 C27 -9 3 -9 0 9 Z" fill="#ec9189"/></svg>
     <span>3:00 PM</span></div>
   <div class="info"><div class="qr">${qr}</div>
