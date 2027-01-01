@@ -23,7 +23,8 @@ body{width:5.25in;color:#1d1b1c;font-family:Besley;-webkit-print-color-adjust:ex
 .side{position:relative;width:5.25in;height:7.25in;overflow:hidden;background:#fff;break-after:page}
 .side:last-child{break-after:auto}
 .back img{position:absolute;inset:0;width:100%;height:100%}
-.front>*{position:absolute;left:0;width:100%;text-align:center;line-height:1}
+.front .layout{position:absolute;inset:0;transform:scale(.92)} /* smaller = wider margins */
+.layout>*{position:absolute;left:0;width:100%;text-align:center;line-height:1}
 .name{top:.44in;font-size:22pt;font-weight:500;letter-spacing:.11em;text-indent:.11em}
 .is{top:.88in;font-size:12pt;letter-spacing:.08em}
 .two{top:1.0in;font-family:Signature;font-size:82pt;white-space:nowrap}
@@ -40,7 +41,7 @@ body{width:5.25in;color:#1d1b1c;font-family:Besley;-webkit-print-color-adjust:ex
 .info p{text-align:left;font-size:10pt;line-height:1.42}
 .info .rsvp{margin-top:.03in;font-size:8.6pt}
 </style>
-<section class="side front">
+<section class="side front"><div class="layout">
   <p class="name">HARMONY</p>
   <p class="is">IS</p>
   <p class="two">Two sweet</p>
@@ -52,7 +53,7 @@ body{width:5.25in;color:#1d1b1c;font-family:Besley;-webkit-print-color-adjust:ex
     <span>3:00 PM</span></div>
   <div class="info"><div class="qr">${qr}</div>
     <div><p>1399 Coral Berry Ct<br>Yorkville, IL 60560</p><p class="rsvp">RSVP and registry:<br>harmony.victoria-lewis.us</p></div></div>
-</section>
+</div></section>
 <section class="side back"><img src="${image('card/back-art.png')}"></section>`
 
 writeFileSync('.tmp/card.html', html)
